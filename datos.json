@@ -1,6 +1,7 @@
 {
  "generado": "2026-12-01T10:53",
  "fuente": "atraso.json (analizar_atraso.py): canal #actualizaciones-de-legacy × agrosys origin/staging 0af3692fff 2026-11-29 03:39:29 -0300 × 5 bases staging × FUENTESACTUAL",
+ "clickup_lista": "1400450000022795",
  "rows": [
   {
    "fecha": "2026-11-30",
@@ -11,6 +12,7 @@
    "script": "M6_02695",
    "estado": "Falta en web",
    "evidencia": "Tabla nueva del 30/11: el web no la usa (tarifas por cliente).",
+   "clickup": "17tpepd68v1",
    "dias": 1
   },
   {
@@ -22,6 +24,7 @@
    "script": "M6_02696",
    "estado": "Falta en web",
    "evidencia": "SP nuevo del 30/11: no hay pantalla web para cargar tarifas por cliente.",
+   "clickup": "17tpepd68v2",
    "dias": 1
   },
   {
@@ -33,6 +36,7 @@
    "script": "M6_02697",
    "estado": "Falta en web",
    "evidencia": "Parámetro nuevo (selector «T. Cliente» en Facturación a clientes). Existe en las 5 bases con valor 0, el web no lo lee.",
+   "clickup": "17tpepd68v5",
    "dias": 1
   },
   {
@@ -44,6 +48,7 @@
    "script": "M6_02698",
    "estado": "Revisar",
    "evidencia": "El web lo usa con todos los parámetros, pero no muestra las columnas nuevas «Tarifa elegida» / «Tarifa facturada».",
+   "clickup": "17tpepd68v7",
    "dias": 1
   },
   {
@@ -55,6 +60,7 @@
    "script": "M6_02699",
    "estado": "Revisar",
    "evidencia": "Igual que Mod3: faltan las columnas nuevas de tarifa.",
+   "clickup": "17tpepd68v8",
    "dias": 1
   },
   {
@@ -66,6 +72,7 @@
    "script": "M6_02700",
    "estado": "Revisar",
    "evidencia": "Igual que Mod3: faltan las columnas nuevas de tarifa.",
+   "clickup": "17tpepd68v9",
    "dias": 1
   },
   {
@@ -77,6 +84,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd690p",
    "dias": 1
   },
   {
@@ -88,6 +96,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd690r",
    "dias": 1
   },
   {
@@ -99,6 +108,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd690t",
    "dias": 1
   },
   {
@@ -110,6 +120,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd690u",
    "dias": 1
   },
   {
@@ -121,6 +132,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd690v",
    "dias": 1
   },
   {
@@ -132,6 +144,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd690x",
    "dias": 1
   },
   {
@@ -143,6 +156,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd690y",
    "dias": 1
   },
   {
@@ -154,6 +168,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "FletesFacturacion.frm del 30/11 no está en la copia local.",
+   "clickup": "17tpepd690z",
    "dias": 1
   },
   {
@@ -165,6 +180,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "Arreglo de código del 30/11: comparar con la carpeta nueva.",
+   "clickup": "17tpepd6911",
    "dias": 1
   },
   {
@@ -176,6 +192,7 @@
    "script": "M6_02694",
    "estado": "Al día",
    "evidencia": "El web lo llama en 5 archivo(s) y manda todos sus parámetros (6).",
+   "clickup": "17tpepd6912",
    "dias": 0
   },
   {
@@ -187,6 +204,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd6914",
    "dias": 12
   },
   {
@@ -198,6 +216,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd6915",
    "dias": 12
   },
   {
@@ -209,6 +228,7 @@
    "script": "M0_04609",
    "estado": "Al día",
    "evidencia": "El web lo llama en 2 archivo(s) y manda todos sus parámetros (2).",
+   "clickup": "17tpepd6917",
    "dias": 0
   },
   {
@@ -220,6 +240,7 @@
    "script": "M0_04610",
    "estado": "Al día",
    "evidencia": "El web lo llama en 4 archivo(s) y manda todos sus parámetros (3).",
+   "clickup": "17tpepd6918",
    "dias": 0
   },
   {
@@ -231,6 +252,7 @@
    "script": "M0_04611",
    "estado": "Al día",
    "evidencia": "Tabla de datos que usan los SPs de SICORE: llega sola con el script.",
+   "clickup": "17tpepd6919",
    "dias": 0
   },
   {
@@ -242,6 +264,7 @@
    "script": "M0_04612",
    "estado": "Al día",
    "evidencia": "El web lo llama en 2 archivo(s) y manda todos sus parámetros (4). Opcionales que no manda: PreImpreso.",
+   "clickup": "17tpepd691a",
    "dias": 0
   },
   {
@@ -253,6 +276,7 @@
    "script": "M0_04613",
    "estado": "Revisar",
    "evidencia": "El web no llama al SP: arma el cuerpo con consulta propia, así que el arreglo del 17/11 no le llega (ver tarea 86aj9et24).",
+   "clickup": "17tpepd68vt",
    "dias": 14
   },
   {
@@ -264,6 +288,7 @@
    "script": "M0_04614",
    "estado": "Al día",
    "evidencia": "El web lo llama en 5 archivo(s) y manda todos sus parámetros (7).",
+   "clickup": "17tpepd691b",
    "dias": 0
   },
   {
@@ -275,6 +300,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd691c",
    "dias": 14
   },
   {
@@ -286,6 +312,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "El archivo modificado no está en la copia VB6 local (FUENTESACTUAL); comparar con la carpeta nueva.",
+   "clickup": "17tpepd691d",
    "dias": 14
   },
   {
@@ -297,6 +324,7 @@
    "script": "",
    "estado": "Falta en web",
    "evidencia": "No hay ninguna referencia a CodRegimen en staging.",
+   "clickup": "17tpepd68vu",
    "dias": 14
   },
   {
@@ -308,6 +336,7 @@
    "script": "",
    "estado": "Falta código VB6",
    "evidencia": "Intereses.frm del 17/11 no está en la copia local: hay que compararlo con la carpeta nueva.",
+   "clickup": "17tpepd691e",
    "dias": 14
   },
   {
@@ -319,6 +348,7 @@
    "script": "M0_04598",
    "estado": "Al día",
    "evidencia": "Script de datos: corre en la base y el web lo toma igual que VB6.",
+   "clickup": "17tpepd691f",
    "dias": 0
   },
   {
@@ -330,6 +360,7 @@
    "script": "M0_04599",
    "estado": "Revisar",
    "evidencia": "El web no manda @EsConsultaWeb ni @BimonetarioParaLaWeb, que el SP tiene «para la web». Confirmar con desarrollo si deberían usarse.",
+   "clickup": "17tpepd68vx",
    "dias": 34
   },
   {
@@ -341,6 +372,7 @@
    "script": "M0_04600",
    "estado": "Al día",
    "evidencia": "El web lo llama en 3 archivo(s) y manda todos sus parámetros (4).",
+   "clickup": "17tpepd691g",
    "dias": 0
   },
   {
@@ -352,6 +384,7 @@
    "script": "M0_04601",
    "estado": "Al día",
    "evidencia": "Script de datos: corre en la base y el web lo toma igual que VB6.",
+   "clickup": "17tpepd691j",
    "dias": 0
   },
   {
@@ -363,6 +396,7 @@
    "script": "M0_04602",
    "estado": "Al día",
    "evidencia": "El web lo llama en 22 archivo(s) y manda todos sus parámetros (3).",
+   "clickup": "17tpepd691m",
    "dias": 0
   },
   {
@@ -374,6 +408,7 @@
    "script": "M0_04603",
    "estado": "Al día",
    "evidencia": "El web lo llama en 17 archivo(s) y manda todos sus parámetros (5).",
+   "clickup": "17tpepd691n",
    "dias": 0
   },
   {
@@ -385,6 +420,7 @@
    "script": "M0_04605",
    "estado": "Al día",
    "evidencia": "El web lo llama en 3 archivo(s) y manda todos sus parámetros (8). Opcionales que no manda: IDMovimientosPrueba, IDCuentasContablesPrueba, IDCuentasCorrientesPrueba.",
+   "clickup": "17tpepd691p",
    "dias": 0
   },
   {
@@ -396,6 +432,7 @@
    "script": "M0_04606",
    "estado": "Al día",
    "evidencia": "El web lo llama en 7 archivo(s) y manda todos sus parámetros (17).",
+   "clickup": "17tpepd691r",
    "dias": 0
   },
   {
@@ -407,6 +444,7 @@
    "script": "M0_04607",
    "estado": "Al día",
    "evidencia": "El web lo llama en 27 archivo(s) y manda todos sus parámetros (4).",
+   "clickup": "17tpepd691t",
    "dias": 0
   },
   {
@@ -418,6 +456,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "Cambio de código VB6: probar en web.",
+   "clickup": "17tpepd68vz",
    "dias": 34
   },
   {
@@ -429,6 +468,7 @@
    "script": "M3_03116",
    "estado": "Al día",
    "evidencia": "El web lo llama en 35 archivo(s) y manda todos sus parámetros (23).",
+   "clickup": "17tpepd691u",
    "dias": 0
   },
   {
@@ -440,6 +480,7 @@
    "script": "M3_03117",
    "estado": "Al día",
    "evidencia": "El web lo llama en 103 archivo(s) y manda todos sus parámetros (33).",
+   "clickup": "17tpepd691w",
    "dias": 0
   },
   {
@@ -451,6 +492,7 @@
    "script": "M3_03118",
    "estado": "Al día",
    "evidencia": "El web lo llama en 9 archivo(s) y manda todos sus parámetros (5).",
+   "clickup": "17tpepd691y",
    "dias": 0
   },
   {
@@ -462,6 +504,7 @@
    "script": "M3_03119",
    "estado": "Al día",
    "evidencia": "El web lo llama en 2 archivo(s) y manda todos sus parámetros (3).",
+   "clickup": "17tpepd691z",
    "dias": 0
   },
   {
@@ -473,6 +516,7 @@
    "script": "M3_03120",
    "estado": "Al día",
    "evidencia": "El web lo llama en 1 archivo(s) y manda todos sus parámetros (21).",
+   "clickup": "17tpepd6921",
    "dias": 0
   },
   {
@@ -484,6 +528,7 @@
    "script": "M0_04590",
    "estado": "Al día",
    "evidencia": "El web lo llama en 25 archivo(s) y manda todos sus parámetros (4).",
+   "clickup": "17tpepd6922",
    "dias": 0
   },
   {
@@ -495,6 +540,7 @@
    "script": "M0_04591",
    "estado": "Al día",
    "evidencia": "El web lo llama en 6 archivo(s) y manda todos sus parámetros (7).",
+   "clickup": "17tpepd6923",
    "dias": 0
   },
   {
@@ -506,6 +552,7 @@
    "script": "M0_04593",
    "estado": "Al día",
    "evidencia": "El web lo llama en 5 archivo(s) y manda todos sus parámetros (0).",
+   "clickup": "17tpepd6924",
    "dias": 0
   },
   {
@@ -517,6 +564,7 @@
    "script": "M0_04594",
    "estado": "Al día",
    "evidencia": "El web lo llama en 3 archivo(s) y manda todos sus parámetros (32).",
+   "clickup": "17tpepd6925",
    "dias": 0
   },
   {
@@ -528,6 +576,7 @@
    "script": "M0_04595",
    "estado": "Al día",
    "evidencia": "El web lo llama en 5 archivo(s) y manda todos sus parámetros (3).",
+   "clickup": "17tpepd6926",
    "dias": 0
   },
   {
@@ -539,6 +588,7 @@
    "script": "M0_04596",
    "estado": "Al día",
    "evidencia": "El web lo llama en 2 archivo(s) y manda todos sus parámetros (0).",
+   "clickup": "17tpepd6927",
    "dias": 0
   },
   {
@@ -550,6 +600,7 @@
    "script": "M0_04597",
    "estado": "Al día",
    "evidencia": "El web lo llama en 2 archivo(s) y manda todos sus parámetros (1).",
+   "clickup": "17tpepd6929",
    "dias": 0
   },
   {
@@ -561,6 +612,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "Cambio de código VB6: probar en web.",
+   "clickup": "17tpepd68w0",
    "dias": 48
   },
   {
@@ -572,6 +624,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "No se encontró el control de 20 caracteres en el web.",
+   "clickup": "17tpepd68w2",
    "dias": 48
   },
   {
@@ -583,6 +636,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "No aparecen «Localidad» ni «Vencido» en app/contable/informes/informe-deudores.",
+   "clickup": "17tpepd68wa",
    "dias": 153
   },
   {
@@ -594,6 +648,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "Cambio de código VB6: probar en web.",
+   "clickup": "17tpepd68wb",
    "dias": 153
   },
   {
@@ -605,6 +660,7 @@
    "script": "",
    "estado": "Al día",
    "evidencia": "modules/contabilidad/impuesto-global/padrones/padrones.parsers.ts lo contempla.",
+   "clickup": "17tpepd692b",
    "dias": 0
   },
   {
@@ -616,6 +672,7 @@
    "script": "",
    "estado": "Al día",
    "evidencia": "Existe app/contable/informes/retenciones-a122r.",
+   "clickup": "17tpepd692e",
    "dias": 0
   },
   {
@@ -627,6 +684,7 @@
    "script": "",
    "estado": "Al día",
    "evidencia": "PrestamoForm.tsx tiene Gracia, FechaOtorgamiento y OtrosGastos.",
+   "clickup": "17tpepd692f",
    "dias": 0
   },
   {
@@ -638,6 +696,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "No se encontró la opción <Todos> en app/contable/informes/comisiones-cobranzas.",
+   "clickup": "17tpepd68wd",
    "dias": 180
   },
   {
@@ -649,6 +708,7 @@
    "script": "",
    "estado": "Al día",
    "evidencia": "Existe app/contable/informes/detalle-comprobantes.",
+   "clickup": "17tpepd692g",
    "dias": 0
   },
   {
@@ -660,6 +720,7 @@
    "script": "",
    "estado": "Al día",
    "evidencia": "PagosCobrosCtaCtePageClient.tsx muestra alias.",
+   "clickup": "17tpepd692k",
    "dias": 0
   },
   {
@@ -671,6 +732,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "Arreglo de código VB6: probar la importación en web.",
+   "clickup": "17tpepd68wj",
    "dias": 180
   },
   {
@@ -682,6 +744,7 @@
    "script": "M0_04533",
    "estado": "Al día",
    "evidencia": "Script de datos: corre en la base y el web lo toma igual que VB6.",
+   "clickup": "17tpepd692m",
    "dias": 0
   },
   {
@@ -693,6 +756,7 @@
    "script": "M0_04526",
    "estado": "Al día",
    "evidencia": "Script de datos: corre en la base y el web lo toma igual que VB6.",
+   "clickup": "17tpepd692n",
    "dias": 0
   },
   {
@@ -704,6 +768,7 @@
    "script": "M0_04527",
    "estado": "Al día",
    "evidencia": "El web lo llama en 3 archivo(s) y manda todos sus parámetros (14).",
+   "clickup": "17tpepd692r",
    "dias": 0
   },
   {
@@ -715,6 +780,7 @@
    "script": "M0_04528",
    "estado": "Revisar",
    "evidencia": "El web no manda @BuscaPorFechaEnExtracto: en VB6 el Conciliador (chkFechaDe, Conciliador.frm:2148) elige buscar por fecha de movimiento o de extracto (cambio del 20/04). En la conciliación manual web no hay esa opción.",
+   "clickup": "17tpepd68wn",
    "dias": 225
   },
   {
@@ -726,6 +792,7 @@
    "script": "M0_04529",
    "estado": "Al día",
    "evidencia": "El web lo llama en 15 archivo(s) y manda todos sus parámetros (11).",
+   "clickup": "17tpepd692t",
    "dias": 0
   },
   {
@@ -737,6 +804,7 @@
    "script": "M0_04530",
    "estado": "Al día",
    "evidencia": "Script de datos: corre en la base y el web lo toma igual que VB6.",
+   "clickup": "17tpepd692u",
    "dias": 0
   },
   {
@@ -748,6 +816,7 @@
    "script": "M0_04532",
    "estado": "Al día",
    "evidencia": "El web lo llama en 40 archivo(s) y manda todos sus parámetros (3).",
+   "clickup": "17tpepd692v",
    "dias": 0
   },
   {
@@ -759,6 +828,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "Ver M0_MovimientosListaPorCuenta: el web no manda @BuscaPorFechaEnExtracto.",
+   "clickup": "17tpepd68wn",
    "dias": 225
   },
   {
@@ -770,6 +840,7 @@
    "script": "",
    "estado": "Al día",
    "evidencia": "SaldosMensualesFilters.tsx y SaldosMensualesTable.tsx tienen comisionista y alias.",
+   "clickup": "17tpepd692w",
    "dias": 0
   },
   {
@@ -781,6 +852,7 @@
    "script": "",
    "estado": "Revisar",
    "evidencia": "Cambio de código VB6: probar edición de mov. de fondos con retenciones en web.",
+   "clickup": "17tpepd68wp",
    "dias": 225
   },
   {
@@ -792,6 +864,7 @@
    "script": "",
    "estado": "Al día",
    "evidencia": "El web lo llama en 4 archivo(s) y manda todos sus parámetros (7).",
+   "clickup": "17tpepd692x",
    "dias": 0
   },
   {
@@ -803,6 +876,7 @@
    "script": "M0_04501",
    "estado": "Al día",
    "evidencia": "Script de datos: corre en la base y el web lo toma igual que VB6.",
+   "clickup": "17tpepd692y",
    "dias": 0
   },
   {
@@ -814,6 +888,7 @@
    "script": "M0_04502",
    "estado": "Falta en web",
    "evidencia": "El web no tiene «Enviar resumen de cuenta por mail» (ResumenCtaCte.frm:4845 lee LYR para el cuerpo del mail). No hay ninguna referencia a LYR en staging.",
+   "clickup": "17tpepd68wr",
    "dias": 275
   },
   {
@@ -825,6 +900,7 @@
    "script": "M0_04503",
    "estado": "Al día",
    "evidencia": "El web lo llama en 7 archivo(s) y manda todos sus parámetros (0).",
+   "clickup": "17tpepd6930",
    "dias": 0
   },
   {
@@ -836,6 +912,7 @@
    "script": "M0_04504",
    "estado": "Al día",
    "evidencia": "El web lo llama en 1 archivo(s) y manda todos sus parámetros (7).",
+   "clickup": "17tpepd6931",
    "dias": 0
   },
   {
@@ -847,6 +924,7 @@
    "script": "M0_04505",
    "estado": "Al día",
    "evidencia": "El web lo llama en 6 archivo(s) y manda todos sus parámetros (1).",
+   "clickup": "17tpepd6932",
    "dias": 0
   },
   {
@@ -858,6 +936,7 @@
    "script": "M0_04506",
    "estado": "No aplica",
    "evidencia": "Ni VB6 ni el web lo llaman.",
+   "clickup": "17tpepd6933",
    "dias": 0
   },
   {
@@ -869,6 +948,7 @@
    "script": "M0_04507",
    "estado": "Al día",
    "evidencia": "El web lo llama en 1 archivo(s) y manda todos sus parámetros (1).",
+   "clickup": "17tpepd6934",
    "dias": 0
   },
   {
@@ -880,6 +960,7 @@
    "script": "M0_04508",
    "estado": "Al día",
    "evidencia": "El web lo llama en 6 archivo(s) y manda todos sus parámetros (10).",
+   "clickup": "17tpepd6935",
    "dias": 0
   },
   {
@@ -891,6 +972,7 @@
    "script": "M0_04509",
    "estado": "Al día",
    "evidencia": "El web lo llama en 5 archivo(s) y manda todos sus parámetros (18).",
+   "clickup": "17tpepd6937",
    "dias": 0
   },
   {
@@ -902,6 +984,7 @@
    "script": "M0_04510",
    "estado": "Al día",
    "evidencia": "Script de datos: corre en la base y el web lo toma igual que VB6.",
+   "clickup": "17tpepd693a",
    "dias": 0
   },
   {
@@ -913,6 +996,7 @@
    "script": "M0_04511",
    "estado": "Al día",
    "evidencia": "El web lo llama en 1 archivo(s) y manda todos sus parámetros (5).",
+   "clickup": "17tpepd693b",
    "dias": 0
   },
   {
@@ -924,6 +1008,7 @@
    "script": "M0_04512",
    "estado": "Al día",
    "evidencia": "El web lo llama en 7 archivo(s) y manda todos sus parámetros (6).",
+   "clickup": "17tpepd693c",
    "dias": 0
   }
  ]
