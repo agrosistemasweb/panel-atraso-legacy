@@ -46,10 +46,10 @@
    "tipo": "SP",
    "objeto": "M4_FletesListaPorSeleccionMod3",
    "script": "M6_02698",
-   "estado": "Revisar",
-   "evidencia": "El web lo usa con todos los parámetros, pero no muestra las columnas nuevas «Tarifa elegida» / «Tarifa facturada».",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: la definición del SP es idéntica en las 5 bases y la del 27/11 (Basile) es igual a la del 30/11; no agrega parámetros ni columnas. «Tarifa elegida/facturada» las arma el formulario VB6 (FletesInformes.frm), no el SP: eso está cubierto por la tarea de STC (17tpepd68v5) y por las de código VB6. El web manda los 21 parámetros.",
    "clickup": "17tpepd68v7",
-   "dias": 1
+   "dias": 0
   },
   {
    "fecha": "2026-11-30",
@@ -58,10 +58,10 @@
    "tipo": "SP",
    "objeto": "M4_FletesListaPorSeleccionMod4",
    "script": "M6_02699",
-   "estado": "Revisar",
-   "evidencia": "Igual que Mod3: faltan las columnas nuevas de tarifa.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: igual que Mod3, sin parámetros ni columnas nuevas en el SP; el web manda los 20 parámetros.",
    "clickup": "17tpepd68v8",
-   "dias": 1
+   "dias": 0
   },
   {
    "fecha": "2026-11-30",
@@ -70,10 +70,10 @@
    "tipo": "SP",
    "objeto": "M4_FletesListaPorSeleccionMod6",
    "script": "M6_02700",
-   "estado": "Revisar",
-   "evidencia": "Igual que Mod3: faltan las columnas nuevas de tarifa.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: igual que Mod3, sin parámetros ni columnas nuevas en el SP; el web manda los 20 parámetros.",
    "clickup": "17tpepd68v9",
-   "dias": 1
+   "dias": 0
   },
   {
    "fecha": "2026-11-30",
@@ -274,10 +274,10 @@
    "tipo": "SP",
    "objeto": "M0_MovimientosTomaUnCuerpo",
    "script": "M0_04613",
-   "estado": "Revisar",
-   "evidencia": "El web no llama al SP: arma el cuerpo con consulta propia, así que el arreglo del 17/11 no le llega (ver tarea 86aj9et24).",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: el cambio del 17/11 es «ISNULL(MImp.BaseGravada,0)» (AAB 11/11/2026 T.65832), para que VB6 no falle al armar el formulario de retención (M0_FormulariosFAC.cls:2249). El web imprime la retención con M0_FormulariosArmarRetencion y graba la base gravada (modules/pagos/pagos-save.service.ts:522-524). Probar: imprimir en web una retención sin renglón en M0_MovimientosImpuestos.",
    "clickup": "17tpepd68vt",
-   "dias": 14
+   "dias": 0
   },
   {
    "fecha": "2026-11-17",
@@ -358,10 +358,10 @@
    "tipo": "SP",
    "objeto": "M0_MovimientosResumenDeCuenta",
    "script": "M0_04599",
-   "estado": "Revisar",
-   "evidencia": "El web no manda @EsConsultaWeb ni @BimonetarioParaLaWeb, que el SP tiene «para la web». Confirmar con desarrollo si deberían usarse.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: @EsConsultaWeb y @BimonetarioParaLaWeb son de 2020 («JAM 28/10/2020 Se usa solo con la web», otra web anterior). VB6 no los manda; el web tampoco, igual que VB6.",
    "clickup": "17tpepd68vx",
-   "dias": 34
+   "dias": 0
   },
   {
    "fecha": "2026-10-28",
@@ -454,8 +454,8 @@
    "tipo": "Funcionalidad",
    "objeto": "Plan de cuentas: no mover cuentas si no están todas visibles",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "Cambio de código VB6: probar en web.",
+   "estado": "Falta en web",
+   "evidencia": "Verificado 01/12: en el web Subir, Bajar y Mover del plan de cuentas no dependen del filtro de visibilidad (CuentasContablesPageClient.tsx:814-817; el filtro arranca en «todas», línea 187, pero se puede cambiar y seguir moviendo). VB6 agregó el 28/10 que no se pueda mover si no están todas visibles. El mensaje exacto de VB6 se toma de la carpeta nueva (el cambio no está en la copia local).",
    "clickup": "17tpepd68vz",
    "dias": 34
   },
@@ -610,8 +610,8 @@
    "tipo": "Funcionalidad",
    "objeto": "Aplicación de comprobantes con 4 decimales en dólares",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "Cambio de código VB6: probar en web.",
+   "estado": "Falta en web",
+   "evidencia": "Verificado 01/12: VB6 Aplicaciones.frm:1180-1215, con moneda distinta de pesos pone las grillas en «###,###,###,###.0000» y txtImporte.CurrencyDecimalPlaces = 4. El web redondea siempre a 2 decimales (AplicacionComprobantesPageClient.tsx:415, 542, 566-567; BarraAplicacion.tsx:79-82 maxDecimals={2}).",
    "clickup": "17tpepd68w0",
    "dias": 48
   },
@@ -622,10 +622,10 @@
    "tipo": "Funcionalidad",
    "objeto": "Comisionistas: alias de hasta 20 caracteres",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "No se encontró el control de 20 caracteres en el web.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: el web limita el alias a 20 caracteres (modules/comisionistas/comisionistas.validators.ts:31 y :136; ComisionistaForm.tsx:79) y lo graba como VarChar(20) (comisionistas.service.ts:247).",
    "clickup": "17tpepd68w2",
-   "dias": 48
+   "dias": 0
   },
   {
    "fecha": "2026-07-01",
@@ -634,8 +634,8 @@
    "tipo": "Funcionalidad",
    "objeto": "Informe de deudores: columnas Localidad y Vencido",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "No aparecen «Localidad» ni «Vencido» en app/contable/informes/informe-deudores.",
+   "estado": "Falta en web",
+   "evidencia": "Verificado 01/12: el SP M0_CuentasCorrientesInformeDeudores ya devuelve Localidad (línea 769) y Vencido SI/NO (línea 770) en las bases; el web tiene columnas fijas sin esos dos campos (InformeDeudoresPageClient.tsx:123-190: Cliente, Fecha, Comprobante, Cond. Comercial, Número, Vencimiento, Moneda, Monto, Mora, Cotización, Vendedor/Comisionista).",
    "clickup": "17tpepd68wa",
    "dias": 153
   },
@@ -647,7 +647,7 @@
    "objeto": "Mov. de fondos: persistir cabezales de retención al editar recibos",
    "script": "",
    "estado": "Revisar",
-   "evidencia": "Cambio de código VB6: probar en web.",
+   "evidencia": "Verificado 01/12 (sospecha concreta, falta prueba en vivo): VB6 llama a M0_ModificaRetencion al modificar todo comprobante que no sea asiento ni orden (MovimientosBUS.cls:896, MovimientosDB.cls:142). La edición de recibos del web (modules/cobros/cobros-save.service.ts) no lo llama; sí lo hacen Mov. de fondos, Pagos, Edición Express y Fletes. Probar: editar en web un recibo con retenciones y comparar M0_MovimientosCuerposVinculados e M0_MovimientosImpuestos antes y después contra la misma edición en VB6.",
    "clickup": "17tpepd68wb",
    "dias": 153
   },
@@ -694,8 +694,8 @@
    "tipo": "Funcionalidad",
    "objeto": "Comisiones por cobranzas con comisionistas <Todos>",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "No se encontró la opción <Todos> en app/contable/informes/comisiones-cobranzas.",
+   "estado": "Falta en web",
+   "evidencia": "Verificado 01/12: VB6 ComisionesPorPago.frm deja el comisionista en «todos» (ValorInicial = \"todos\") y M0_ComisionistasListaComisionesPorPagos acepta @IDComisionistas=0 desde el 04/06. El web lo hace obligatorio (useComisionesCobranzas.ts:6 «decisión de Ignacio» y :61; _comisiones/campos.tsx:42-43). Ojo: en Mersagro el SP es la versión vieja (19/08/2025) y no acepta «todos».",
    "clickup": "17tpepd68wd",
    "dias": 180
   },
@@ -730,10 +730,10 @@
    "tipo": "Funcionalidad",
    "objeto": "Conciliación automática: xls con importe con punto",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "Arreglo de código VB6: probar la importación en web.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: VB6 reemplaza el punto por coma en el importe del xls (ConciliadorAutomatico.frm:2578). El web (conciliacion-automatica.parsers.ts:497-535, parseImporte) toma un único punto como decimal y la coma como decimal si va después del punto. Probar con un xls real con importes con punto.",
    "clickup": "17tpepd68wj",
-   "dias": 180
+   "dias": 0
   },
   {
    "fecha": "2026-04-22",
@@ -778,8 +778,8 @@
    "tipo": "SP",
    "objeto": "M0_MovimientosListaPorCuenta",
    "script": "M0_04528",
-   "estado": "Revisar",
-   "evidencia": "El web no manda @BuscaPorFechaEnExtracto: en VB6 el Conciliador (chkFechaDe, Conciliador.frm:2148) elige buscar por fecha de movimiento o de extracto (cambio del 20/04). En la conciliación manual web no hay esa opción.",
+   "estado": "Falta en web",
+   "evidencia": "Verificado 01/12: el SP tiene @BuscaPorFechaEnExtracto y VB6 lo manda desde el Conciliador según chkFechaDe (Conciliador.frm:2148, MovimientosDB.cls:50). El web no lo manda (conciliacion-automatica.service.ts:180) y la conciliación manual no tiene la opción.",
    "clickup": "17tpepd68wn",
    "dias": 225
   },
@@ -826,8 +826,8 @@
    "tipo": "Funcionalidad",
    "objeto": "Conciliación manual: optar por fecha de movimiento o de extracto",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "Ver M0_MovimientosListaPorCuenta: el web no manda @BuscaPorFechaEnExtracto.",
+   "estado": "Falta en web",
+   "evidencia": "Verificado 01/12: la conciliación manual web no tiene la opción fecha de movimiento / fecha de extracto (chkFechaDe de Conciliador.frm:2148) y no manda @BuscaPorFechaEnExtracto.",
    "clickup": "17tpepd68wn",
    "dias": 225
   },
@@ -850,10 +850,10 @@
    "tipo": "Funcionalidad",
    "objeto": "Mov. de fondos: editar con retenciones sin perder la relación con impuestos",
    "script": "",
-   "estado": "Revisar",
-   "evidencia": "Cambio de código VB6: probar edición de mov. de fondos con retenciones en web.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: al modificar, el web llama a M0_ModificaRetencion dentro de la transacción (modules/movimientos-fondos/grabar-movimiento-fondos.service.ts:441-447), igual que VB6 (MovimientosBUS.cls:896). Además Mov. de fondos web no edita movimientos con cuenta corriente, que son los que llevan retenciones. Probar la edición con retenciones en las 5 bases.",
    "clickup": "17tpepd68wp",
-   "dias": 225
+   "dias": 0
   },
   {
    "fecha": "2026-03-25",
