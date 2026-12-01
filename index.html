@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Atraso Legacy - Web vs VB6</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ef4444'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' fill='white' font-family='sans-serif' font-size='30' font-weight='bold'%3EV6%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg:#0f1117; --surface:#1a1d27; --surface2:#242736; --border:#2e3244;
+  --text:#e4e6ef; --text-muted:#8b8fa3;
+  --accent:#6366f1;
+  --success:#22c55e; --warning:#f59e0b; --danger:#ef4444; --vb6:#64748b; --na:#3f4458;
+}
+* { margin:0; padding:0; box-sizing:border-box; min-width:0; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+.header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; position:sticky; top:0; z-index:100; }
+.header h1 { font-size:20px; font-weight:600; display:flex; align-items:center; gap:10px; }
+.header h1 .badge { background:var(--accent); color:white; font-size:12px; padding:2px 10px; border-radius:12px; font-weight:500; }
+.header-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.btn { background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:8px 16px; border-radius:8px; cursor:pointer; font-size:13px; transition:all .2s; }
+.btn:hover { background:var(--border); }
+.last-updated { font-size:12px; color:var(--text-muted); }
+
+.lead { padding:16px 24px 0; font-size:15px; color:var(--text); max-width:1100px; line-height:1.5; }
+.lead b { color:white; }
+.lead .muted { display:block; color:var(--text-muted); font-size:12px; margin-top:4px; }
+
+.totalizers { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; padding:16px 24px 0; }
+@media (max-width:1100px) { .totalizers { grid-template-columns:repeat(2, 1fr); } }
+.tot-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; cursor:pointer; transition:all .15s; border-top-width:4px; }
+.tot-card:hover { transform:translateY(-1px); }
+.tot-card.active { box-shadow:0 0 0 2px var(--accent); }
+.tot-label { font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px; }
+.tot-value { font-size:34px; font-weight:800; line-height:1; }
+.tot-sub { font-size:11px; color:var(--text-muted); margin-top:8px; }
+.progress-bar { display:flex; height:12px; border-radius:6px; overflow:hidden; margin:16px 24px 0; background:var(--surface2); border:1px solid var(--border); }
+.progress-seg { height:100%; }
+
+.filters { padding:12px 24px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--border); margin-top:16px; }
+.filters label { font-size:12px; color:var(--text-muted); font-weight:500; }
+.filter-select, .filter-input { background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:6px 12px; border-radius:6px; font-size:13px; outline:none; }
+.filter-input { min-width:200px; }
+
+.tabs { display:flex; gap:4px; padding:12px 24px 0; border-bottom:1px solid var(--border); overflow-x:auto; }
+.tab { flex:none; padding:10px 18px; background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:13px; font-weight:500; border-bottom:2px solid transparent; white-space:nowrap; }
+.tab:hover { color:var(--text); }
+.tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+
+.content { padding:20px 24px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:1000px) { .grid2 { grid-template-columns:1fr; } }
+.section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; }
+.section h2 { font-size:15px; font-weight:600; margin-bottom:12px; }
+.legend { display:flex; gap:14px; margin-bottom:12px; flex-wrap:wrap; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); }
+.legend-dot { width:10px; height:10px; border-radius:2px; }
+
+.br { display:grid; grid-template-columns:minmax(7em,11em) 1fr 3em; gap:10px; align-items:center; font-size:13px; padding:5px 0; cursor:pointer; border-radius:6px; }
+.br:hover { background:var(--surface2); }
+.br .lab { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-left:4px; }
+.br .lab small { display:block; color:var(--text-muted); font-size:11px; }
+.track { display:flex; height:20px; border-radius:4px; overflow:hidden; background:var(--bg); }
+.seg { height:100%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:white; }
+.br .tot { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; padding-right:4px; }
+
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.4px; padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; cursor:pointer; user-select:none; }
+th:hover { color:var(--text); }
+td { padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+tbody tr { cursor:pointer; }
+tbody tr:hover { background:var(--surface2); }
+td.nw { white-space:nowrap; font-variant-numeric:tabular-nums; }
+td.obj { font-weight:500; }
+td.ev { color:var(--text-muted); min-width:280px; }
+.pill { display:inline-block; font-size:10px; padding:2px 8px; border-radius:10px; font-weight:700; text-transform:uppercase; white-space:nowrap; color:white; }
+.tipo { font-size:10px; padding:1px 6px; border-radius:4px; background:var(--surface2); color:var(--text-muted); text-transform:uppercase; font-weight:600; white-space:nowrap; }
+.dias-alto { color:var(--danger); font-weight:700; }
+.empty { padding:30px 20px; text-align:center; color:var(--text-muted); font-size:13px; }
+.loading { display:flex; flex-direction:column; align-items:center; padding:80px 20px; color:var(--text-muted); }
+.spinner { width:40px; height:40px; border:3px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; margin-bottom:16px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:1000; justify-content:center; align-items:flex-start; padding:40px 16px; overflow-y:auto; }
+.modal-overlay.active { display:flex; }
+.modal { background:var(--surface); border:1px solid var(--border); border-radius:16px; width:100%; max-width:720px; }
+.modal-header { padding:18px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:12px; }
+.modal-header h2 { font-size:16px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
+.modal-close { background:none; border:none; color:var(--text-muted); font-size:24px; cursor:pointer; line-height:1; }
+.modal-body { padding:18px 22px; font-size:13px; line-height:1.6; }
+.modal-meta { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-bottom:16px; }
+.meta-label { font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px; }
+.meta-value { font-size:13px; overflow-wrap:anywhere; }
+.modal-body h3 { font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; margin:14px 0 6px; }
+
+.howto { color:var(--text-muted); font-size:13px; line-height:1.6; }
+.howto li { margin:4px 0 4px 18px; }
+.howto b { color:var(--text); }
+code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:12px; }
+@media (max-width:600px) { .header, .lead, .totalizers, .filters, .tabs, .content { padding-left:16px; padding-right:16px; } .progress-bar { margin-left:16px; margin-right:16px; } .tot-value { font-size:28px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Atraso Legacy <span class="badge">Web vs VB6</span></h1>
+  <div class="header-actions">
+    <span class="last-updated" id="lastUpdated">—</span>
+    <button class="btn" id="exportCsvBtn">Exportar CSV</button>
+  </div>
+</div>
+
+<p class="lead" id="lead">Cargando…</p>
+<div class="totalizers" id="totalizers"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="filters">
+  <label for="fModulo">Módulo:</label>
+  <select class="filter-select" id="fModulo"><option value="">Todos</option></select>
+  <label for="fTipo" style="margin-left:10px;">Tipo:</label>
+  <select class="filter-select" id="fTipo"><option value="">Todos</option></select>
+  <label for="fBuscar" style="margin-left:10px;">Buscar:</label>
+  <input class="filter-input" id="fBuscar" type="search" placeholder="SP, formulario, cambio…">
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="pend">Pendientes</button>
+  <button class="tab" data-tab="resumen">Por módulo y versión</button>
+  <button class="tab" data-tab="todos">Todos los cambios</button>
+  <button class="tab" data-tab="como">Cómo se mide</button>
+</div>
+
+<div class="content" id="content">
+  <div class="loading"><div class="spinner"></div>Cargando datos…</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header"><h2 id="modalTitle">—</h2><button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+const ESTADOS = [
+  { k:'Falta en web',     color:'var(--danger)',  sub:'VB6 lo tiene y el web no' },
+  { k:'Revisar',          color:'var(--warning)', sub:'Puede faltar: hay que probarlo' },
+  { k:'Falta código VB6', color:'var(--vb6)',     sub:'Falta la carpeta VB6 nueva para comparar' },
+  { k:'Al día',           color:'var(--success)', sub:'Llega solo o ya está migrado' },
+  { k:'No aplica',        color:'var(--na)',      sub:'Ni VB6 ni el web lo usan' },
+];
+const COLOR = Object.fromEntries(ESTADOS.map(e => [e.k, e.color]));
+const RANK = Object.fromEntries(ESTADOS.map((e, i) => [e.k, i]));
+const esPend = e => e !== 'Al día' && e !== 'No aplica';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fFecha = s => s ? `${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}` : '';
+const $ = id => document.getElementById(id);
+
+let DATA = [], META = {}, tab = 'pend', filtroEstado = null, orden = { col:'estado', dir:1 };
+
+async function cargar() {
+  try {
+    const r = await fetch('datos.json?v=' + Date.now());
+    const d = await r.json();
+    DATA = d.rows; META = d;
+    const llenar = (sel, campo) => [...new Set(DATA.map(x => x[campo]))].sort().forEach(v => sel.add(new Option(v, v)));
+    llenar($('fModulo'), 'modulo'); llenar($('fTipo'), 'tipo');
+    $('lastUpdated').textContent = 'Datos del ' + (META.generado || '').replace('T', ' ');
+    render();
+  } catch (e) {
+    $('content').innerHTML = '<div class="empty">No se pudo leer datos.json.</div>';
+  }
+}
+
+function filtrados() {
+  const m = $('fModulo').value, t = $('fTipo').value, q = $('fBuscar').value.trim().toLowerCase();
+  return DATA.filter(r => (!m || r.modulo === m) && (!t || r.tipo === t) &&
+    (!q || (r.objeto + ' ' + r.evidencia + ' ' + r.version + ' ' + r.script).toLowerCase().includes(q)));
+}
+
+function render() {
+  const rows = filtrados();
+  const pend = rows.filter(r => esPend(r.estado));
+  const cnt = k => rows.filter(r => r.estado === k).length;
+  const viejo = pend.reduce((a, r) => Math.max(a, +r.dias || 0), 0);
+  $('lead').innerHTML = `<b>${pend.length}</b> de los <b>${rows.length}</b> cambios avisados en #actualizaciones-de-legacy todavía no están confirmados en el web. ` +
+    `<b>${cnt('Falta en web')}</b> faltan seguro y el pendiente más viejo lleva <b>${viejo}</b> días.` +
+    `<span class="muted">${esc(META.fuente || '')}</span>`;
+
+  $('totalizers').innerHTML = ESTADOS.map(e => `
+    <div class="tot-card ${filtroEstado === e.k ? 'active' : ''}" data-estado="${esc(e.k)}" style="border-top-color:${e.color}">
+      <div class="tot-label">${esc(e.k)}</div>
+      <div class="tot-value">${cnt(e.k)}</div>
+      <div class="tot-sub">${esc(e.sub)}</div>
+    </div>`).join('');
+  document.querySelectorAll('.tot-card').forEach(c => c.onclick = () => {
+    filtroEstado = filtroEstado === c.dataset.estado ? null : c.dataset.estado;
+    if (filtroEstado) setTab('todos'); else render();
+  });
+
+  $('progressBar').innerHTML = ESTADOS.map(e => {
+    const n = cnt(e.k); return n ? `<div class="progress-seg" title="${esc(e.k)}: ${n}" style="width:${n / rows.length * 100}%;background:${e.color}"></div>` : '';
+  }).join('');
+
+  const c = $('content');
+  if (tab === 'pend') c.innerHTML = tabla(pend.filter(r => !filtroEstado || r.estado === filtroEstado));
+  else if (tab === 'todos') c.innerHTML = tabla(rows.filter(r => !filtroEstado || r.estado === filtroEstado));
+  else if (tab === 'resumen') c.innerHTML = resumen(rows);
+  else c.innerHTML = como();
+  enlazar();
+}
+
+function leyenda() {
+  return `<div class="legend">${ESTADOS.slice(0, 4).map(e => `<span class="legend-item"><span class="legend-dot" style="background:${e.color}"></span>${esc(e.k)}</span>`).join('')}</div>`;
+}
+
+function barras(grupos) {
+  const max = Math.max(1, ...grupos.map(g => g.rows.length));
+  return grupos.map(g => `
+    <div class="br" data-grupo="${esc(g.filtro)}" data-campo="${g.campo}">
+      <div class="lab">${esc(g.label)}${g.sub ? `<small>${esc(g.sub)}</small>` : ''}</div>
+      <div class="track">${ESTADOS.slice(0, 4).map(e => {
+        const n = g.rows.filter(r => r.estado === e.k).length;
+        return n ? `<div class="seg" title="${esc(e.k)}: ${n}" style="width:${n / max * 100}%;background:${e.color}">${n}</div>` : '';
+      }).join('')}</div>
+      <div class="tot" title="Pendientes">${g.rows.filter(r => esPend(r.estado)).length}</div>
+    </div>`).join('');
+}
+
+function resumen(rows) {
+  const porMod = Object.entries(rows.reduce((a, r) => ((a[r.modulo] ||= []).push(r), a), {}))
+    .map(([k, v]) => ({ label:k, rows:v, filtro:k, campo:'modulo' }))
+    .sort((a, b) => b.rows.filter(r => esPend(r.estado)).length - a.rows.filter(r => esPend(r.estado)).length);
+  const porVer = Object.entries(rows.reduce((a, r) => ((a[r.fecha] ||= []).push(r), a), {}))
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([k, v]) => ({ label:v[0].version || fFecha(k), sub:fFecha(k) + ' · ' + v[0].modulo, rows:v, filtro:k, campo:'fecha' }));
+  return `<div class="grid2">
+    <div class="section"><h2>Pendientes por módulo</h2>${leyenda()}${barras(porMod)}</div>
+    <div class="section"><h2>Pendientes por versión liberada</h2>${leyenda()}${barras(porVer)}</div>
+  </div>`;
+}
+
+function tabla(rows) {
+  if (!rows.length) return '<div class="empty">No hay cambios con este filtro.</div>';
+  const cols = [['fecha','Fecha'],['modulo','Módulo'],['tipo','Tipo'],['objeto','Cambio / objeto'],['estado','Estado'],['dias','Días'],['evidencia','Evidencia']];
+  const cmp = (a, b) => {
+    const k = orden.col;
+    let x = a[k], y = b[k];
+    if (k === 'estado') { x = RANK[x] ?? 9; y = RANK[y] ?? 9; }
+    if (k === 'dias') { x = +x; y = +y; }
+    const r = x < y ? -1 : x > y ? 1 : 0;
+    return r * orden.dir || b.fecha.localeCompare(a.fecha);
+  };
+  rows = [...rows].sort(cmp);
+  return `<div class="section"><div class="table-wrap"><table>
+    <thead><tr>${cols.map(([k, l]) => `<th data-col="${k}">${l}${orden.col === k ? (orden.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr data-i="${DATA.indexOf(r)}">
+      <td class="nw">${fFecha(r.fecha)}</td>
+      <td>${esc(r.modulo)}</td>
+      <td><span class="tipo">${esc(r.tipo)}</span></td>
+      <td class="obj">${esc(r.objeto)}</td>
+      <td><span class="pill" style="background:${COLOR[r.estado]}">${esc(r.estado)}</span></td>
+      <td class="nw ${+r.dias > 90 ? 'dias-alto' : ''}">${+r.dias ? r.dias : ''}</td>
+      <td class="ev">${esc(r.evidencia)}</td>
+    </tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function como() {
+  return `<div class="section howto"><h2>Cómo se clasifica cada cambio</h2><ul>
+    <li><b>SP</b>: «Al día» si existe en las 5 bases de staging y el web lo llama mandando todos sus parámetros obligatorios. El web lee los SPs de la base, así que un SP modificado le llega solo.</li>
+    <li><b>Parámetro, tabla o SP nuevo</b>: «Falta en web» si no hay ninguna referencia en agrosys (rama staging).</li>
+    <li><b>Código VB6 (.frm / .cls)</b>: nunca llega solo. Si el cambio es posterior a la copia VB6 local (FUENTESACTUAL, al día hasta el 14/10/2026) queda «Falta código VB6» hasta compararlo con la carpeta nueva.</li>
+    <li><b>Funcionalidad</b>: cambios que el canal describe sin nombrar SP; se buscó la pantalla o el campo en staging. «Revisar» significa que hay que probarlo.</li>
+    <li>La fecha del primer aviso (Contable 2.5.298 G) es aproximada: el mensaje no la muestra.</li>
+  </ul>
+  <h2 style="margin-top:16px">Cómo se actualiza</h2><ul>
+    <li>Pegar los avisos nuevos del canal en <code>atraso_legacy/canal_actualizaciones_legacy.txt</code>.</li>
+    <li>Correr <code>python -I analizar_atraso.py</code> y <code>python -I armar_panel.py</code>.</li>
+    <li>Copiar el resultado a <code>datos.json</code> de este repo y hacer el PR.</li>
+  </ul></div>`;
+}
+
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  render();
+}
+
+function enlazar() {
+  document.querySelectorAll('th[data-col]').forEach(th => th.onclick = () => {
+    orden = { col: th.dataset.col, dir: orden.col === th.dataset.col ? -orden.dir : 1 }; render();
+  });
+  document.querySelectorAll('tbody tr[data-i]').forEach(tr => tr.onclick = () => abrir(DATA[+tr.dataset.i]));
+  document.querySelectorAll('.br[data-grupo]').forEach(b => b.onclick = () => {
+    if (b.dataset.campo === 'modulo') { $('fModulo').value = b.dataset.grupo; $('fBuscar').value = ''; }
+    else { $('fBuscar').value = DATA.find(r => r.fecha === b.dataset.grupo)?.version || ''; }
+    setTab('pend');
+  });
+}
+
+function abrir(r) {
+  $('modalTitle').textContent = r.objeto;
+  const m = (l, v) => `<div><div class="meta-label">${l}</div><div class="meta-value">${v}</div></div>`;
+  $('modalBody').innerHTML = `<div class="modal-meta">
+      ${m('Estado', `<span class="pill" style="background:${COLOR[r.estado]}">${esc(r.estado)}</span>`)}
+      ${m('Módulo', esc(r.modulo))}
+      ${m('Tipo', esc(r.tipo))}
+      ${m('Versión VB6', esc(r.version || '—'))}
+      ${m('Aviso del canal', fFecha(r.fecha))}
+      ${m('Script', esc(r.script || '—'))}
+      ${+r.dias ? m('Días pendiente', r.dias) : ''}
+    </div><h3>Evidencia</h3><p>${esc(r.evidencia)}</p>`;
+  $('modalOverlay').classList.add('active');
+}
+$('modalClose').onclick = () => $('modalOverlay').classList.remove('active');
+$('modalOverlay').onclick = e => { if (e.target.id === 'modalOverlay') $('modalOverlay').classList.remove('active'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('modalOverlay').classList.remove('active'); });
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { filtroEstado = null; setTab(b.dataset.tab); });
+['fModulo', 'fTipo'].forEach(id => $(id).onchange = render);
+$('fBuscar').oninput = render;
+
+$('exportCsvBtn').onclick = () => {
+  const cols = ['fecha','version','modulo','tipo','objeto','script','estado','dias','evidencia'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '﻿' + cols.join(';') + '\n' + filtrados().map(r => cols.map(c => q(r[c])).join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+  a.download = 'atraso_legacy.csv'; a.click();
+};
+
+cargar();
+})();
+</script>
+</body>
+</html>
