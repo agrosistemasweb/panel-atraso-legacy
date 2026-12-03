@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-01T10:53",
- "fuente": "atraso.json (analizar_atraso.py): canal #actualizaciones-de-legacy × agrosys origin/staging 0af3692fff 2026-11-29 03:39:29 -0300 × 5 bases staging × FUENTESACTUAL",
+ "generado": "2026-12-03T12:08",
+ "fuente": "atraso.json (analizar_atraso.py): canal #actualizaciones-de-legacy × agrosys origin/staging 8c4f733eb8 2026-12-03 03:56:50 -0300 × 5 bases staging × FUENTESACTUAL",
  "clickup_lista": "1400450000022795",
  "rows": [
   {
@@ -263,7 +263,7 @@
    "objeto": "M0_FormulariosArmarRetencion",
    "script": "M0_04612",
    "estado": "Al día",
-   "evidencia": "El web lo llama en 2 archivo(s) y manda todos sus parámetros (4). Opcionales que no manda: PreImpreso.",
+   "evidencia": "El web lo llama en 1 archivo(s) y manda todos sus parámetros (4). Opcionales que no manda: PreImpreso.",
    "clickup": "17tpepd691a",
    "dias": 0
   },
@@ -419,7 +419,7 @@
    "objeto": "M0_MovimientosInformesIVA",
    "script": "M0_04605",
    "estado": "Al día",
-   "evidencia": "El web lo llama en 3 archivo(s) y manda todos sus parámetros (8). Opcionales que no manda: IDMovimientosPrueba, IDCuentasContablesPrueba, IDCuentasCorrientesPrueba.",
+   "evidencia": "El web lo llama en 4 archivo(s) y manda todos sus parámetros (8). Opcionales que no manda: IDMovimientosPrueba, IDCuentasContablesPrueba, IDCuentasCorrientesPrueba.",
    "clickup": "17tpepd691p",
    "dias": 0
   },
@@ -443,7 +443,7 @@
    "objeto": "M0_CuentasCorrientesLeeImpuestos",
    "script": "M0_04607",
    "estado": "Al día",
-   "evidencia": "El web lo llama en 27 archivo(s) y manda todos sus parámetros (4).",
+   "evidencia": "El web lo llama en 28 archivo(s) y manda todos sus parámetros (4).",
    "clickup": "17tpepd691t",
    "dias": 0
   },
@@ -467,7 +467,7 @@
    "objeto": "M3_RomaneosListaPorSeleccion",
    "script": "M3_03116",
    "estado": "Al día",
-   "evidencia": "El web lo llama en 35 archivo(s) y manda todos sus parámetros (23).",
+   "evidencia": "El web lo llama en 36 archivo(s) y manda todos sus parámetros (23).",
    "clickup": "17tpepd691u",
    "dias": 0
   },
@@ -778,10 +778,10 @@
    "tipo": "SP",
    "objeto": "M0_MovimientosListaPorCuenta",
    "script": "M0_04528",
-   "estado": "Falta en web",
-   "evidencia": "Verificado 01/12: el SP tiene @BuscaPorFechaEnExtracto y VB6 lo manda desde el Conciliador según chkFechaDe (Conciliador.frm:2148, MovimientosDB.cls:50). El web no lo manda (conciliacion-automatica.service.ts:180) y la conciliación manual no tiene la opción.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: faltaba. Actualizado 03/12 (staging 8c4f733, promoción #1476): ya está en el web (tarea 17tpepckvcj). La conciliación manual tiene «por fecha de movimiento / por fecha de extracto» (BarraDeFiltros.tsx:180-182) y manda @BuscaPorFechaEnExtracto sólo con Conciliados, como VB6 (modules/conciliador-ctas-ctes/conciliador-movimientos.service.ts:226-233). Falta probarlo en vivo, ida y vuelta con VB6.",
    "clickup": "17tpepd68wn",
-   "dias": 225
+   "dias": 0
   },
   {
    "fecha": "2026-04-20",
@@ -791,7 +791,7 @@
    "objeto": "M0_CuentasCorrientesABMImpuestos",
    "script": "M0_04529",
    "estado": "Al día",
-   "evidencia": "El web lo llama en 15 archivo(s) y manda todos sus parámetros (11).",
+   "evidencia": "El web lo llama en 14 archivo(s) y manda todos sus parámetros (11).",
    "clickup": "17tpepd692t",
    "dias": 0
   },
@@ -815,7 +815,7 @@
    "objeto": "M0_ListasLista",
    "script": "M0_04532",
    "estado": "Al día",
-   "evidencia": "El web lo llama en 40 archivo(s) y manda todos sus parámetros (3).",
+   "evidencia": "El web lo llama en 42 archivo(s) y manda todos sus parámetros (3).",
    "clickup": "17tpepd692v",
    "dias": 0
   },
@@ -826,10 +826,10 @@
    "tipo": "Funcionalidad",
    "objeto": "Conciliación manual: optar por fecha de movimiento o de extracto",
    "script": "",
-   "estado": "Falta en web",
-   "evidencia": "Verificado 01/12: la conciliación manual web no tiene la opción fecha de movimiento / fecha de extracto (chkFechaDe de Conciliador.frm:2148) y no manda @BuscaPorFechaEnExtracto.",
+   "estado": "Al día",
+   "evidencia": "Verificado 01/12: faltaba. Actualizado 03/12 (staging 8c4f733, promoción #1476): ya está en el web (tarea 17tpepckvcj). La conciliación manual tiene «por fecha de movimiento / por fecha de extracto» (BarraDeFiltros.tsx:180-182) y manda @BuscaPorFechaEnExtracto sólo con Conciliados, como VB6 (modules/conciliador-ctas-ctes/conciliador-movimientos.service.ts:226-233). Falta probarlo en vivo, ida y vuelta con VB6.",
    "clickup": "17tpepd68wn",
-   "dias": 225
+   "dias": 0
   },
   {
    "fecha": "2026-04-20",
