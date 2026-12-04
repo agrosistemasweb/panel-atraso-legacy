@@ -95,6 +95,16 @@ td.ev { color:var(--text-muted); min-width:280px; }
 .meta-value { font-size:13px; overflow-wrap:anywhere; }
 .modal-body h3 { font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; margin:14px 0 6px; }
 
+.cu-pill { text-decoration:none; }
+.cu-link { color:var(--accent); font-size:12px; }
+.modal-link { display:inline-block; margin-top:10px; color:var(--accent); text-decoration:none; }
+.kanban { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; align-items:start; }
+.kcol { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:6px; }
+.khead { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; text-transform:uppercase; color:var(--text-muted); padding:2px 4px 6px; }
+.khead b { margin-left:auto; color:var(--text); background:var(--bg); padding:1px 9px; border-radius:10px; }
+.kcard { display:flex; flex-direction:column; gap:3px; background:var(--surface2); border:1px solid var(--border); border-left:4px solid; border-radius:8px; padding:8px 10px; color:var(--text); text-decoration:none; font-size:12.5px; overflow-wrap:anywhere; }
+.kcard:hover { background:var(--border); }
+.kmod { font-size:10.5px; color:var(--text-muted); }
 .howto { color:var(--text-muted); font-size:13px; line-height:1.6; }
 .howto li { margin:4px 0 4px 18px; }
 .howto b { color:var(--text); }
@@ -109,6 +119,7 @@ code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:12px;
   <div class="header-actions">
     <span class="last-updated" id="lastUpdated">—</span>
     <button class="btn" id="exportCsvBtn">Exportar CSV</button>
+    <button class="btn" id="refreshBtn">Actualizar ClickUp</button>
   </div>
 </div>
 
@@ -129,6 +140,7 @@ code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:12px;
   <button class="tab active" data-tab="pend">Pendientes</button>
   <button class="tab" data-tab="resumen">Por módulo y versión</button>
   <button class="tab" data-tab="todos">Todos los cambios</button>
+  <button class="tab" data-tab="clickup">Tareas ClickUp</button>
   <button class="tab" data-tab="como">Cómo se mide</button>
 </div>
 
@@ -160,6 +172,10 @@ const fFecha = s => s ? `${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}` : '';
 const $ = id => document.getElementById(id);
 
 let DATA = [], META = {}, tab = 'pend', filtroEstado = null, orden = { col:'estado', dir:1 };
+const PROXY = 'https://panel-bugs-proxy.lorena-ruiz-e63.workers.dev';
+let CU = {}, CU_ESTADO = 'cargando';   // id de tarea -> {status, color, url, assignees, date_updated}
+const CERRADO = s => ['done', 'closed', 'complete'].includes(String(s || '').toLowerCase());
+const ORDEN_CU = ['pendiente','reabierta','en curso','blockeada','bloqueada vb6','bloqueado el qa','listo revision','listo para qa','en qa','automation','en revision','done','closed'];
 
 async function cargar() {
   try {
@@ -170,9 +186,39 @@ async function cargar() {
     llenar($('fModulo'), 'modulo'); llenar($('fTipo'), 'tipo');
     $('lastUpdated').textContent = 'Datos del ' + (META.generado || '').replace('T', ' ');
     render();
+    cargarClickUp();
   } catch (e) {
     $('content').innerHTML = '<div class="empty">No se pudo leer datos.json.</div>';
   }
+}
+
+async function cargarClickUp() {
+  CU_ESTADO = 'cargando'; render();
+  const lista = META.clickup_lista || '1400450000022795';
+  const nuevo = {};
+  try {
+    for (let page = 0; page < 20; page++) {
+      let d = null;
+      for (let i = 1; i <= 4 && !d; i++) {
+        try { const r = await fetch(`${PROXY}/api/tasks?list_id=${lista}&page=${page}&include_closed=true`); if (r.ok) d = await r.json(); } catch (e) {}
+        if (!d) await new Promise(res => setTimeout(res, 1500 * i));
+      }
+      if (!d) throw new Error('ClickUp no respondió');
+      for (const t of (d.tasks || [])) nuevo[t.id] = { status: t.status?.status || '', color: t.status?.color || '#64748b', url: t.url,
+        name: t.name, assignees: (t.assignees || []).map(a => a.username).join(', '), upd: +t.date_updated || 0 };
+      if (!(d.tasks || []).length || d.last_page === true) break;
+    }
+    CU = nuevo; CU_ESTADO = 'ok';
+    $('lastUpdated').textContent = 'Datos del ' + (META.generado || '').replace('T', ' ') + ' · ClickUp ' + new Date().toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit' });
+  } catch (e) { CU_ESTADO = 'error'; }
+  render();
+}
+
+function pillCU(r) {
+  if (!r.clickup) return '<span class="tipo">sin tarea</span>';
+  const t = CU[r.clickup];
+  if (!t) return CU_ESTADO === 'cargando' ? '<span class="tipo">…</span>' : `<a class="cu-link" href="https://app.clickup.com/t/${esc(r.clickup)}" target="_blank" rel="noopener">${esc(r.clickup)}</a>`;
+  return `<a class="pill cu-pill" href="${esc(t.url)}" target="_blank" rel="noopener" style="background:${esc(t.color)}">${esc(t.status)}</a>`;
 }
 
 function filtrados() {
@@ -188,6 +234,10 @@ function render() {
   const viejo = pend.reduce((a, r) => Math.max(a, +r.dias || 0), 0);
   $('lead').innerHTML = `<b>${pend.length}</b> de los <b>${rows.length}</b> cambios avisados en #actualizaciones-de-legacy todavía no están confirmados en el web. ` +
     `<b>${cnt('Falta en web')}</b> faltan seguro y el pendiente más viejo lleva <b>${viejo}</b> días.` +
+    (CU_ESTADO === 'ok' ? (() => { const ids = [...new Set(rows.map(r => r.clickup).filter(Boolean))];
+      const cerr = ids.filter(i => CERRADO(CU[i]?.status)).length;
+      return ` En ClickUp: <b>${cerr}</b> de <b>${ids.length}</b> tareas probadas y cerradas.`; })()
+      : CU_ESTADO === 'error' ? ' <span style="color:var(--danger)">No se pudo leer ClickUp.</span>' : ' Leyendo ClickUp…') +
     `<span class="muted">${esc(META.fuente || '')}</span>`;
 
   $('totalizers').innerHTML = ESTADOS.map(e => `
@@ -209,6 +259,7 @@ function render() {
   if (tab === 'pend') c.innerHTML = tabla(pend.filter(r => !filtroEstado || r.estado === filtroEstado));
   else if (tab === 'todos') c.innerHTML = tabla(rows.filter(r => !filtroEstado || r.estado === filtroEstado));
   else if (tab === 'resumen') c.innerHTML = resumen(rows);
+  else if (tab === 'clickup') c.innerHTML = tableroCU(rows);
   else c.innerHTML = como();
   enlazar();
 }
@@ -245,10 +296,11 @@ function resumen(rows) {
 
 function tabla(rows) {
   if (!rows.length) return '<div class="empty">No hay cambios con este filtro.</div>';
-  const cols = [['fecha','Fecha'],['modulo','Módulo'],['tipo','Tipo'],['objeto','Cambio / objeto'],['estado','Estado'],['dias','Días'],['evidencia','Evidencia']];
+  const cols = [['fecha','Fecha'],['modulo','Módulo'],['tipo','Tipo'],['objeto','Cambio / objeto'],['estado','Estado'],['cu','ClickUp'],['dias','Días'],['evidencia','Evidencia']];
   const cmp = (a, b) => {
     const k = orden.col;
     let x = a[k], y = b[k];
+    if (k === 'cu') { x = ORDEN_CU.indexOf((CU[a.clickup]?.status || '').toLowerCase()); y = ORDEN_CU.indexOf((CU[b.clickup]?.status || '').toLowerCase()); }
     if (k === 'estado') { x = RANK[x] ?? 9; y = RANK[y] ?? 9; }
     if (k === 'dias') { x = +x; y = +y; }
     const r = x < y ? -1 : x > y ? 1 : 0;
@@ -263,9 +315,35 @@ function tabla(rows) {
       <td><span class="tipo">${esc(r.tipo)}</span></td>
       <td class="obj">${esc(r.objeto)}</td>
       <td><span class="pill" style="background:${COLOR[r.estado]}">${esc(r.estado)}</span></td>
+      <td class="nw">${pillCU(r)}</td>
       <td class="nw ${+r.dias > 90 ? 'dias-alto' : ''}">${+r.dias ? r.dias : ''}</td>
       <td class="ev">${esc(r.evidencia)}</td>
     </tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function tableroCU(rows) {
+  if (CU_ESTADO === 'cargando') return '<div class="loading"><div class="spinner"></div>Leyendo ClickUp…</div>';
+  if (CU_ESTADO === 'error') return '<div class="empty">No se pudo leer ClickUp. Probá con «Actualizar ClickUp».</div>';
+  // una tarea puede cubrir dos filas: se agrupa por tarea
+  const porTarea = {};
+  rows.forEach(r => { if (r.clickup) (porTarea[r.clickup] ||= []).push(r); });
+  const grupos = {};
+  Object.entries(porTarea).forEach(([id, rs]) => {
+    const s = (CU[id]?.status || 'sin leer').toLowerCase();
+    (grupos[s] ||= []).push({ id, rs, t: CU[id] });
+  });
+  const claves = Object.keys(grupos).sort((a, b) => (ORDEN_CU.indexOf(a) + 99) % 99 - (ORDEN_CU.indexOf(b) + 99) % 99);
+  return `<div class="kanban">${claves.map(s => {
+    const g = grupos[s], color = g[0].t?.color || '#64748b';
+    return `<div class="kcol"><div class="khead"><span class="legend-dot" style="background:${esc(color)}"></span>${esc(s)}<b>${g.length}</b></div>
+      ${g.sort((a, b) => (RANK[a.rs[0].estado] ?? 9) - (RANK[b.rs[0].estado] ?? 9)).map(x => `
+        <a class="kcard" href="${esc(x.t?.url || 'https://app.clickup.com/t/' + x.id)}" target="_blank" rel="noopener" style="border-left-color:${COLOR[x.rs[0].estado]}">
+          <span class="kmod">${esc(x.rs[0].modulo)} · ${esc(x.rs[0].version)}</span>
+          <span>${esc(x.rs.map(r => r.objeto).join(' / '))}</span>
+          <span class="kmod">${esc(x.rs[0].estado)}</span>
+        </a>`).join('')}
+    </div>`;
+  }).join('')}</div>`;
 }
 
 function como() {
@@ -293,7 +371,7 @@ function enlazar() {
   document.querySelectorAll('th[data-col]').forEach(th => th.onclick = () => {
     orden = { col: th.dataset.col, dir: orden.col === th.dataset.col ? -orden.dir : 1 }; render();
   });
-  document.querySelectorAll('tbody tr[data-i]').forEach(tr => tr.onclick = () => abrir(DATA[+tr.dataset.i]));
+  document.querySelectorAll('tbody tr[data-i]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) abrir(DATA[+tr.dataset.i]); });
   document.querySelectorAll('.br[data-grupo]').forEach(b => b.onclick = () => {
     if (b.dataset.campo === 'modulo') { $('fModulo').value = b.dataset.grupo; $('fBuscar').value = ''; }
     else { $('fBuscar').value = DATA.find(r => r.fecha === b.dataset.grupo)?.version || ''; }
@@ -312,7 +390,9 @@ function abrir(r) {
       ${m('Aviso del canal', fFecha(r.fecha))}
       ${m('Script', esc(r.script || '—'))}
       ${+r.dias ? m('Días pendiente', r.dias) : ''}
-    </div><h3>Evidencia</h3><p>${esc(r.evidencia)}</p>`;
+      ${r.clickup ? m('Tarea ClickUp', pillCU(r) + (CU[r.clickup]?.assignees ? ' · ' + esc(CU[r.clickup].assignees) : '')) : ''}
+    </div><h3>Evidencia</h3><p>${esc(r.evidencia)}</p>
+    ${r.clickup ? `<a class="modal-link" href="https://app.clickup.com/t/${esc(r.clickup)}" target="_blank" rel="noopener">Abrir la tarea en ClickUp →</a>` : ''}`;
   $('modalOverlay').classList.add('active');
 }
 $('modalClose').onclick = () => $('modalOverlay').classList.remove('active');
@@ -324,13 +404,15 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => { filtroEstado 
 $('fBuscar').oninput = render;
 
 $('exportCsvBtn').onclick = () => {
-  const cols = ['fecha','version','modulo','tipo','objeto','script','estado','dias','evidencia'];
+  const cols = ['fecha','version','modulo','tipo','objeto','script','estado','dias','evidencia','clickup'];
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const csv = '﻿' + cols.join(';') + '\n' + filtrados().map(r => cols.map(c => q(r[c])).join(';')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
   a.download = 'atraso_legacy.csv'; a.click();
 };
+
+$('refreshBtn').onclick = cargarClickUp;
 
 cargar();
 })();
